@@ -234,7 +234,7 @@ Windows 사용자는 Claude 공식 문서의 **설정 파일 경로**를 확인�
 | `pnpm start` | `node dist/index.js` (stdio MCP) |
 | `pnpm run dev` | `tsx src/index.ts` |
 | `pnpm test` | Vitest |
-| `pnpm smoke` | stdio 연결·도구 6개·`get_useful_life` 샘플 호출 검증 |
+| `pnpm smoke` | stdio 연결·도구 6개 샘플 호출·잘못된 취득일 거절 검증 |
 
 ---
 
@@ -246,7 +246,7 @@ Windows 사용자는 Claude 공식 문서의 **설정 파일 경로**를 확인�
 pnpm smoke
 ```
 
-`OK: listTools` 및 `OK: get_useful_life`가 나오면 MCP 서버 프로세스와 프로토콜이 정상입니다.
+`OK: MCP 초기화`로 시작하는 메시지가 나오면 MCP 서버에 연결하여 6개 도구의 샘플 응답을 모두 확인한 것입니다.
 
 ---
 

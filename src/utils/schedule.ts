@@ -5,13 +5,13 @@ import { residualValue } from "./residual.js";
 const EPS = 1e-6;
 
 function monthsInFirstCalendarYear(acquired: Date): number {
-  const m = acquired.getMonth() + 1;
+  const m = acquired.getUTCMonth() + 1;
   return 13 - m;
 }
 
 function parseDate(s: string): Date {
   const d = new Date(s + "T00:00:00.000Z");
-  if (Number.isNaN(d.getTime())) {
+  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== s) {
     throw new Error(`acquired_date 형식 오류: YYYY-MM-DD 형식으로 입력해 주세요. (입력값: ${s})`);
   }
   return d;
@@ -94,7 +94,7 @@ function straightSchedule(input: {
   let book = cost;
   let cumulative = 0;
   const annual_schedule: DepreciationScheduleOutput["annual_schedule"] = [];
-  let calendarYear = acquired.getFullYear();
+  let calendarYear = acquired.getUTCFullYear();
   let isFirst = true;
   const maxYears = useful_life_years + 5;
 
@@ -142,7 +142,7 @@ function decliningSchedule(input: {
   let book = cost;
   let cumulative = 0;
   const annual_schedule: DepreciationScheduleOutput["annual_schedule"] = [];
-  let calendarYear = acquired.getFullYear();
+  let calendarYear = acquired.getUTCFullYear();
   let isFirst = true;
   const maxYears = useful_life_years * 3;
 
